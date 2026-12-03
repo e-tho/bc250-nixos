@@ -138,19 +138,7 @@
         program = lib.getExe (
           pkgs.writeShellApplication {
             name = "update";
-            runtimeInputs = [
-              # nix-update evaluates the flake from the store path that
-              # `nix flake metadata` reports, which Nix does not copy a
-              # dirty tree to; `nix flake archive` reports the same path
-              # and copies it.
-              (pkgs.nix-update.overrideAttrs (old: {
-                postPatch = (old.postPatch or "") + ''
-                  substituteInPlace nix_update/options.py \
-                    --replace-fail '["nix", "flake", "metadata", "--json"]' \
-                      '["nix", "flake", "archive", "--json"]'
-                '';
-              }))
-            ];
+            runtimeInputs = [ pkgs.nix-update ];
             text = ''
               failed=()
               mismatch=

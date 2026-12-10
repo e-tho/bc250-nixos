@@ -66,8 +66,10 @@ stdenv.mkDerivation {
       for file in $(sed -n 's|^+++ b/||p' "$patch"); do
         case "$file" in
           drivers/gpu/drm/amd/*) echo drivers/gpu/drm/amd/amdgpu >> module-dirs ;;
-          # The amdgpu interface header, which no other kernel code includes.
-          include/uapi/drm/amdgpu_drm.h) echo drivers/gpu/drm/amd/amdgpu >> module-dirs ;;
+          # amdgpu's and KFD's interface headers, which no other kernel code
+          # includes.
+          include/uapi/drm/amdgpu_drm.h | include/uapi/linux/kfd_ioctl.h)
+            echo drivers/gpu/drm/amd/amdgpu >> module-dirs ;;
           drivers/crypto/ccp/*) echo drivers/crypto/ccp >> module-dirs ;;
           # Build-system entries for drivers this package does not build.
           */Kconfig | */Makefile) ;;

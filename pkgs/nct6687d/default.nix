@@ -15,14 +15,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "nct6687d";
-  version = "0-unstable-2026-11-15";
+  version = "0-unstable-2026-12-22";
   name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
 
   src = fetchFromGitHub {
     owner = "Fred78290";
     repo = "nct6687d";
-    rev = "3e4861052c5d7931e66b6cb6a6484e733ff8a419";
-    hash = "sha256-wtY7eXjmvzeFJxJX/U0PztmazpD/x1g3VnH/YAWf+sQ=";
+    rev = "de1cd51a66d31cf1030208aa62de6837121fe498";
+    hash = "sha256-M85BeRlaWx99uQ6P1TLUwPpKj+r25V/sTer8KeSQCX4=";
   };
 
   nativeBuildInputs = kernel.moduleBuildDependencies;

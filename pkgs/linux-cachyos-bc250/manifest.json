@@ -1,20 +1,20 @@
 {
-  "version": "0-unstable-2026-12-10",
-  "rev": "5d4a2b4f12d081ed8662953169c028bdcd257f6a",
-  "hash": "sha256-Nev33LhcJDFuRPFhPNqauFsYfAaHYTV9ZlSIah7YDow=",
-  "kernel": "7.3",
+  "version": "0-unstable-2026-12-23",
+  "rev": "f306c6e62cd586f90657f8e15dc632901ff198e7",
+  "hash": "sha256-9yS2VJGLDKnIPSOYGL1rBRYtHZmZQbL35NHS3E2J8Gk=",
+  "kernel": "7.4",
   "proton": {
     "proton-cachyos-slr-bc250": {
-      "version": "11.0.20261015-422",
-      "hash": "sha256-8c/qWqGpK//9aCUzLToNrM+EyNRL24qaOn/FDxQJjDM="
+      "version": "11.0.20261204-535",
+      "hash": "sha256-5/a4y+D8PSDFZTyDDljqb9HexDVMjpXIaXZUNzPWDLM="
     },
     "protonge-latest-bc250": {
-      "version": "11.17-479",
-      "hash": "sha256-DLcNj4KGGOtcIFU1eWyukhyfsLdhFtSfc2OuhY2gPfA="
+      "version": "11.19-505",
+      "hash": "sha256-bsNY+lBMZbSRV3pR/jutNJmKMSEBdWIEZgVINcNs/sA="
     }
   },
   "mesa": {
-    "version": "26.3.2",
-    "hash": "sha256-pRcoXfJT5gW19cs+1gDCstRFQOMs5GqhGNJEvsibED0="
+    "version": "26.3.3",
+    "hash": "sha256-NtXdb5YkTOs6sn6TzSDaY8jFeAAVHQMpVdTXrcgd8CU="
   }
 }

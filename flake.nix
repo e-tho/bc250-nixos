@@ -32,7 +32,7 @@
         config.allowUnfreePredicate = pkg: lib.elem (lib.getName pkg) unfreePackages;
       };
 
-      kernelPackages = pkgs.bc250-linuxPackages;
+      kernelPackages = pkgs.bc250-linuxPackages-patched;
 
       # Packages nix-update can bump, with the version source each follows.
       updatable = {
@@ -73,6 +73,22 @@
         final: prev: {
           bc250-linuxPackages =
             chaotic.legacyPackages.${final.stdenv.hostPlatform.system}.linuxPackages_cachyos;
+          # The CachyOS kernel with the whole patch series, built with the
+          # nixpkgs it is built against by Chaotic Nyx.
+          bc250-linuxPackages-patched = final.bc250-kernelBuildPackages.linuxPackagesFor (
+            final.bc250-linuxPackages.kernel.override (old: {
+              kernelPatches = (old.kernelPatches or [ ]) ++ [
+                {
+                  name = "linux-cachyos-bc250";
+                  # The series joined at build time, as listing its files
+                  # during evaluation would need import-from-derivation.
+                  patch = final.bc250-kernelBuildPackages.runCommand "linux-cachyos-bc250.patch" { } ''
+                    cat ${final.linux-cachyos-bc250-src}/patches/linux-cachyos/*.patch > $out
+                  '';
+                }
+              ];
+            })
+          );
           # The nixpkgs the CachyOS kernel is built against, for building
           # the patched modules: its plain build environment is cached,
           # unlike the kernel's own.
@@ -102,10 +118,7 @@
           proton-cachyos-slr-bc250
           protonge-latest-bc250
           ;
-        bc250-kernel-modules = pkgs.bc250-kernelBuildPackages.callPackage ./pkgs/bc250-kernel-modules {
-          inherit (kernelPackages) kernel;
-          inherit (pkgs) linux-cachyos-bc250-src;
-        };
+        bc250-kernel = kernelPackages.kernel;
         bc250-vrm = pkgs.bc250-kernelBuildPackages.callPackage ./pkgs/bc250-vrm {
           inherit (kernelPackages) kernel;
         };

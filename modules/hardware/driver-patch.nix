@@ -22,22 +22,13 @@ in
 
   config = lib.mkMerge [
     (lib.mkIf config.hardware.bc250.driverPatch.enable {
-      # The CachyOS kernel the patch series is made for.
-      boot.kernelPackages = lib.mkDefault pkgs.bc250-linuxPackages;
+      # The CachyOS kernel with the patch series.
+      boot.kernelPackages = lib.mkDefault pkgs.bc250-linuxPackages-patched;
 
       nix.settings = {
         substituters = [ "https://nyx-cache.chaotic.cx/" ];
         trusted-public-keys = [ "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk=" ];
       };
-
-      boot.extraModulePackages = [
-        # Built with the plain package set of the kernel's nixpkgs, as the
-        # binary cache does not cover the kernel's own build environment.
-        (pkgs.bc250-kernelBuildPackages.callPackage ../../pkgs/bc250-kernel-modules {
-          inherit (config.boot.kernelPackages) kernel;
-          inherit (pkgs) linux-cachyos-bc250-src;
-        })
-      ];
 
       # Overrides the default Mesa; an explicit setting still takes
       # precedence. The 32-bit driver remains stock, as the patch series has
@@ -66,6 +57,13 @@ in
     })
 
     (lib.mkIf (!config.hardware.bc250.driverPatch.enable) {
+      boot.kernelPackages = lib.mkDefault pkgs.bc250-linuxPackages;
+
+      nix.settings = {
+        substituters = [ "https://nyx-cache.chaotic.cx/" ];
+        trusted-public-keys = [ "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk=" ];
+      };
+
       assertions = [
         {
           assertion =

@@ -1,7 +1,7 @@
 {
-  "version": "0-unstable-2026-12-26",
-  "rev": "658a11eeda4ce761dab09053252eeebcdd209754",
-  "hash": "sha256-4mFMeJF3x4rVu3tTU7ZskrFd/PbUeSuE/z6U2SSI1ik=",
+  "version": "0-unstable-2026-12-27",
+  "rev": "248164d4695a8fb058e81851ab35df3fb5b8aa41",
+  "hash": "sha256-xOZn/+/4CU/QxuATyOUcD68mvr4X4Fc4THQmfd3j6Cw=",
   "kernel": "7.4",
   "proton": {
     "proton-cachyos-slr-bc250": {
